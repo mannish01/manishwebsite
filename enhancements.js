@@ -287,14 +287,21 @@
     if (signoff) {
       const wrap = document.createElement('div')
       wrap.className = 'footer-utils'
+      const copyIcon = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>'
+      const checkIcon = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>'
       wrap.innerHTML = `
         <button type="button" class="util-pill" data-open-cmd aria-label="Open command palette">⌘K Palette</button>
-        <button type="button" class="util-pill" data-copy-email>Copy Email</button>
+        <button type="button" class="util-pill is-icon" data-copy-email aria-label="Copy email address" title="Copy email">${copyIcon}</button>
         <button type="button" class="util-pill is-accent" data-install-app hidden>Install App ↓</button>`
       const backTop = signoff.querySelector('a')
       signoff.insertBefore(wrap, backTop || null)
       wrap.querySelector('[data-open-cmd]').addEventListener('click', openPalette)
-      wrap.querySelector('[data-copy-email]').addEventListener('click', copyEmail)
+      const copyBtn = wrap.querySelector('[data-copy-email]')
+      copyBtn.addEventListener('click', () => {
+        copyEmail()
+        copyBtn.innerHTML = checkIcon
+        setTimeout(() => { copyBtn.innerHTML = copyIcon }, 1800)
+      })
       installBtn = wrap.querySelector('[data-install-app]')
       installBtn.addEventListener('click', triggerInstall)
       if (deferredPrompt) installBtn.hidden = false

@@ -94,6 +94,12 @@
   background: var(--accent, #d2ff00);
   color: #050505;
 }
+.util-pill.is-icon {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+}
 .util-pill[hidden] {
   display: none !important;
 }
