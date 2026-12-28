@@ -238,6 +238,8 @@
     { label: 'Open GitHub Profile', meta: 'External', run: () => window.open(`https://github.com/${GITHUB_USER}`, '_blank', 'noopener') },
     { label: 'Open LinkedIn Profile', meta: 'External', run: () => window.open(window.profile?.socials?.LinkedIn || 'https://www.linkedin.com/in/mannish01/', '_blank', 'noopener') },
     { label: 'Toggle Radio Tuner', meta: 'Audio', run: () => { const d = document.querySelector('.tuner'); if (d) d.open = !d.open } },
+    { label: 'Open Guestbook Wall', meta: 'Notes', run: () => window.PortfolioExtras?.openGuestbook?.() },
+    { label: 'Toggle CRT Scanline Mode', meta: 'FX', run: () => window.PortfolioExtras?.toggleCrt?.() },
     { label: 'Install Portfolio App', meta: 'PWA', run: triggerInstall }
   ]
 

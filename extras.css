@@ -1,0 +1,267 @@
+/* Retro CRT Scanline Overlay (toggleable via footer pill or Ctrl+K) */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.34) 100%);
+}
+body.is-crt .crt-overlay {
+  opacity: 1;
+}
+body.is-crt .util-pill[data-toggle-crt] {
+  background: var(--accent, #d2ff00);
+  color: #050505;
+  border-color: var(--accent, #d2ff00);
+}
+
+/* Click pixel-grid ripple bursts on dark sections */
+.px-ripple {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2400;
+}
+.px-ripple i {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background: var(--accent, #d2ff00);
+  border-radius: 1px;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(210, 255, 0, 0.55);
+  animation: px-burst 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.px-ripple b {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 1.5px solid var(--accent, #d2ff00);
+  border-radius: 2px;
+  pointer-events: none;
+  animation: px-ring 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes px-burst {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  100% { transform: translate3d(var(--dx), var(--dy), 0) scale(0.2); opacity: 0; }
+}
+@keyframes px-ring {
+  0% { transform: scale(0.5); opacity: 0.9; }
+  100% { transform: scale(5.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-ripple { display: none !important; }
+}
+
+/* Guestbook / Leave a Note Dialog */
+#guestbook {
+  width: min(92vw, 680px);
+  max-height: 86dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(244, 243, 236, 0.16);
+  border-radius: 22px;
+  background: #0b0b0a;
+  color: #f4f3ec;
+  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+#guestbook::backdrop {
+  background: rgba(5, 5, 5, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.gb-inner {
+  padding: clamp(20px, 3vw, 30px);
+  max-height: 86dvh;
+  overflow-y: auto;
+  display: grid;
+  gap: 18px;
+}
+.gb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 1px solid rgba(244, 243, 236, 0.1);
+  padding-bottom: 14px;
+}
+.gb-kicker {
+  font: 500 10px/1 var(--font-mono, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #d2ff00);
+  margin-bottom: 7px;
+}
+.gb-head h3 {
+  margin: 0;
+  font: italic 400 clamp(28px, 4.5vw, 38px)/1 var(--font-serif, Georgia, serif);
+}
+.gb-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 243, 236, 0.2);
+  background: rgba(244, 243, 236, 0.04);
+  color: #f4f3ec;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.gb-close:hover { background: #f4f3ec; color: #050505; }
+
+.gb-form {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 243, 236, 0.1);
+  background: rgba(244, 243, 236, 0.03);
+}
+.gb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gb-form input,
+.gb-form textarea {
+  background: #141413;
+  border: 1px solid rgba(244, 243, 236, 0.14);
+  border-radius: 10px;
+  color: #f4f3ec;
+  padding: 9px 12px;
+  font: 400 13px/1.4 var(--font-sans, sans-serif);
+  outline: none;
+}
+.gb-form input:focus,
+.gb-form textarea:focus {
+  border-color: var(--accent, #d2ff00);
+}
+.gb-form input {
+  flex: 1;
+  min-width: 140px;
+}
+.gb-form textarea {
+  width: 100%;
+  min-height: 62px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.gb-emojis {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.gb-emoji {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(244, 243, 236, 0.12);
+  background: #141413;
+  font-size: 15px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.gb-emoji.is-picked {
+  border-color: var(--accent, #d2ff00);
+  background: rgba(210, 255, 0, 0.14);
+  transform: scale(1.08);
+}
+.gb-submit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gb-hint {
+  font: 500 10px/1.2 var(--font-mono, monospace);
+  color: rgba(244, 243, 236, 0.45);
+  letter-spacing: 0.04em;
+}
+.gb-submit {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent, #d2ff00);
+  color: #050505;
+  font: 700 11px/1 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.gb-submit:hover { filter: brightness(1.06); }
+
+.gb-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+}
+.gb-note {
+  position: relative;
+  padding: 14px 14px 12px;
+  border-radius: 12px;
+  background: #f3f2ed;
+  color: #141413;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  display: grid;
+  gap: 8px;
+  transform: rotate(var(--tilt, -1deg));
+  transition: transform 0.2s ease;
+}
+.gb-note:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+.gb-note.tone-1 { background: #e8ff7a; }
+.gb-note.tone-2 { background: #e3f4ff; }
+.gb-note.tone-3 { background: #ffe9d6; }
+.gb-note p {
+  margin: 0;
+  font: 500 13px/1.45 var(--font-sans, sans-serif);
+  word-break: break-word;
+}
+.gb-note-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font: 600 9.5px/1 var(--font-mono, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 19, 0.62);
+}
+.gb-del {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 20, 19, 0.08);
+  color: #141413;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.gb-del:hover { background: rgba(20, 20, 19, 0.22); }

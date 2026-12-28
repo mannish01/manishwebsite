@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manish-portfolio-v14';
+const CACHE_NAME = 'manish-portfolio-v15';
 
 const APP_SHELL = [
   './',
@@ -11,6 +11,7 @@ const APP_SHELL = [
   './sections.css',
   './previews.css',
   './enhancements.css',
+  './extras.css',
   './motion.js',
   './hero.js',
   './sections.js',
@@ -19,6 +20,7 @@ const APP_SHELL = [
   './intro.js',
   './radio.js',
   './enhancements.js',
+  './extras.js',
   './assets/hero-portrait.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
