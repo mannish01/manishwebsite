@@ -57,7 +57,7 @@
       challenge: 'Structuring responsive destination cards and booking inquiry forms backed by lightweight PHP handlers while keeping image payloads fast.',
       outcome: 'Shipped a visual travel guide featuring Manali, Ooty, and Tawang with inquiry handling and compressed WebP photography.',
       repo: 'https://github.com/mannish01/Travel-Explorer',
-      demo: ''
+      demo: 'https://travel-explorer-web-production.up.railway.app/'
     }
   }
 

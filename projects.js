@@ -5,7 +5,7 @@
     ['taskflow', 'TaskFlow', 'Full-stack MERN', 'Production MERN + TypeScript task manager styled like a brutalist terminal with CI, Docker, and Vitest tests.', '#d2ff00', '', 'Interactive terminal tasks · Live UI', 'landscape', 'https://github.com/mannish01/TaskFlow', 'https://taskflow-lac5.onrender.com'],
     ['applylens', 'ApplyLens', 'AI SaaS platform', 'AI-powered opportunity intelligence platform built with React, TypeScript, Express, Prisma ORM, and PostgreSQL.', '#8b7cff', '', 'Opportunity dashboard · Live UI', 'landscape', 'https://github.com/mannish01/ApplyLens', ''],
     ['focus-assistance', 'Focus Assistance', 'Computer vision', 'Real-time desk focus monitor using OpenCV, MediaPipe, and YOLOv8 with spoken distraction alerts and session logs.', '#ff7747', '', 'Animated CV/HUD · MediaPipe + YOLOv8', 'landscape', 'https://github.com/mannish01/focus-assistance', ''],
-    ['travel-explorer', 'Travel Explorer', 'Web & PHP app', 'Full-stack travel discovery website with Indian hill-station guides, trip booking forms, and PHP backend.', '#ff9e42', '', 'Destination photography · WebP', 'landscape', 'https://github.com/mannish01/Travel-Explorer', '']
+    ['travel-explorer', 'Travel Explorer', 'Web & PHP app', 'Full-stack travel discovery website with Indian hill-station guides, trip booking forms, and PHP backend.', '#ff9e42', '', 'Destination photography · WebP', 'landscape', 'https://github.com/mannish01/Travel-Explorer', 'https://travel-explorer-web-production.up.railway.app/']
   ]
 
   const arrowUR = '<svg class="ico-ur" viewBox="0 0 12 12" width=".85em" height=".85em" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>'
