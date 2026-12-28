@@ -44,6 +44,7 @@
               <div class="work-actions">
                 ${demo ? `<a class="proj-link primary" href="${demo}" target="_blank" rel="noopener noreferrer" data-magnetic>Live ${arrowUR}</a>` : `<button class="proj-link primary" type="button" data-zoom="${i}" aria-label="Live terminal preview" data-magnetic>Live ${arrowUR}</button>`}
                 ${repo ? `<a class="proj-link${demo ? '' : ' primary'}" href="${repo}" target="_blank" rel="noopener noreferrer" data-magnetic>GitHub ${arrowUR}</a>` : ''}
+                <button class="proj-link" type="button" data-case="${id}" data-magnetic>Details</button>
               </div>
             </div>
             <figure>

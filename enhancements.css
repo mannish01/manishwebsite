@@ -1,0 +1,316 @@
+/* Accessibility skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 3000;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent, #d2ff00);
+  color: #050505;
+  font: 700 11px/1 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top 0.18s ease;
+}
+.skip-link:focus {
+  top: 16px;
+  outline: 2px solid #050505;
+  outline-offset: 2px;
+}
+
+/* Live GitHub activity strip inside #work */
+.gh-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 10px;
+  font: 500 10.5px/1.2 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 236, 0.62);
+}
+.gh-strip strong {
+  color: var(--accent, #d2ff00);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.gh-strip .gh-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gh-strip .gh-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+@media (max-width: 640px) {
+  .gh-strip {
+    gap: 6px 14px;
+    font-size: 9.5px;
+  }
+}
+
+/* Subtle footer action pills (Command Palette, Install App, Copy Email) */
+.footer-utils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.util-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 243, 236, 0.22);
+  background: rgba(244, 243, 236, 0.05);
+  color: #f4f3ec;
+  font: 600 10px/1 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.util-pill:hover,
+.util-pill:focus-visible {
+  background: var(--accent, #d2ff00);
+  color: #050505;
+  border-color: var(--accent, #d2ff00);
+  outline: none;
+}
+.util-pill.is-accent {
+  border-color: rgba(210, 255, 0, 0.5);
+  color: var(--accent, #d2ff00);
+}
+.util-pill.is-accent:hover,
+.util-pill.is-accent:focus-visible {
+  background: var(--accent, #d2ff00);
+  color: #050505;
+}
+.util-pill[hidden] {
+  display: none !important;
+}
+
+/* Crisp toast notification */
+.site-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  z-index: 3500;
+  transform: translate3d(-50%, 16px, 0);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #141413;
+  color: var(--accent, #d2ff00);
+  border: 1px solid rgba(210, 255, 0, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  font: 600 11px/1 var(--font-mono, monospace);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.site-toast.is-open {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+/* Case-Study Dialog */
+#case-study {
+  width: min(92vw, 660px);
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(244, 243, 236, 0.18);
+  border-radius: 18px;
+  background: #0c0c0b;
+  color: #f4f3ec;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+#case-study::backdrop {
+  background: rgba(5, 5, 5, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.cs-inner {
+  padding: clamp(20px, 3vw, 32px);
+  max-height: 88dvh;
+  overflow-y: auto;
+  display: grid;
+  gap: 20px;
+}
+.cs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid rgba(244, 243, 236, 0.12);
+  padding-bottom: 16px;
+}
+.cs-kicker {
+  font: 500 10.5px/1 var(--font-mono, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cs-ink, #d2ff00);
+  margin-bottom: 8px;
+}
+.cs-head h3 {
+  margin: 0;
+  font: italic 400 clamp(28px, 5vw, 40px)/1 var(--font-serif, Georgia, serif);
+  letter-spacing: -0.02em;
+}
+.cs-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 243, 236, 0.24);
+  background: transparent;
+  color: #f4f3ec;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.cs-close:hover,
+.cs-close:focus-visible {
+  background: #f4f3ec;
+  color: #050505;
+  outline: none;
+}
+.cs-grid {
+  display: grid;
+  gap: 16px;
+}
+.cs-block h4 {
+  margin: 0 0 6px;
+  font: 600 10px/1 var(--font-mono, monospace);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 236, 0.56);
+}
+.cs-block p {
+  margin: 0;
+  font: 400 14.5px/1.55 var(--font-sans, sans-serif);
+  color: rgba(244, 243, 236, 0.9);
+}
+.cs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cs-tags span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 243, 236, 0.18);
+  font: 500 10.5px/1 var(--font-mono, monospace);
+  color: rgba(244, 243, 236, 0.86);
+}
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(244, 243, 236, 0.12);
+}
+
+/* Command Palette Dialog */
+#cmd-palette {
+  width: min(92vw, 540px);
+  margin: 14svh auto auto;
+  padding: 0;
+  border: 1px solid rgba(244, 243, 236, 0.2);
+  border-radius: 16px;
+  background: rgba(12, 12, 11, 0.97);
+  color: #f4f3ec;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+#cmd-palette::backdrop {
+  background: rgba(5, 5, 5, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(244, 243, 236, 0.12);
+}
+.cmd-input-wrap span {
+  font: 600 11px/1 var(--font-mono, monospace);
+  color: var(--accent, #d2ff00);
+}
+#cmd-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #f4f3ec;
+  font: 400 14.5px/1.2 var(--font-sans, sans-serif);
+}
+#cmd-input::placeholder {
+  color: rgba(244, 243, 236, 0.45);
+}
+.cmd-esc {
+  font: 500 10px/1 var(--font-mono, monospace);
+  padding: 4px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(244, 243, 236, 0.2);
+  color: rgba(244, 243, 236, 0.56);
+  background: transparent;
+  cursor: pointer;
+}
+.cmd-list {
+  max-height: min(52svh, 360px);
+  overflow-y: auto;
+  padding: 8px;
+  display: grid;
+  gap: 2px;
+}
+.cmd-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(244, 243, 236, 0.88);
+  text-align: left;
+  cursor: pointer;
+  font: 500 13px/1.2 var(--font-sans, sans-serif);
+}
+.cmd-item small {
+  font: 500 10px/1 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 236, 0.46);
+}
+.cmd-item.is-active,
+.cmd-item:hover {
+  background: rgba(210, 255, 0, 0.14);
+  color: var(--accent, #d2ff00);
+}
+.cmd-item.is-active small,
+.cmd-item:hover small {
+  color: rgba(210, 255, 0, 0.78);
+}
+.cmd-empty {
+  padding: 20px;
+  text-align: center;
+  font: 500 11.5px/1.4 var(--font-mono, monospace);
+  color: rgba(244, 243, 236, 0.48);
+}

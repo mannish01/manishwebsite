@@ -15,9 +15,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <meta property="og:type" content="profile">
+<meta property="og:url" content="https://mannish01.github.io/manishwebsite/">
 <meta property="og:title" content="Manish Kumar | Software Developer">
 <meta property="og:description" content="Full-stack web apps, developer tools, Linux widgets, and AI/ML projects by Manish Kumar.">
-<meta property="og:image" content="assets/cards/card-2-portrait.webp">
+<meta property="og:image" content="https://mannish01.github.io/manishwebsite/assets/cards/card-2-portrait.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manish Kumar | Full-Stack &amp; AI/ML Developer">
+<meta name="twitter:description" content="Full-stack web apps, developer tools, Linux widgets, and AI/ML projects by Manish Kumar.">
+<meta name="twitter:image" content="https://mannish01.github.io/manishwebsite/assets/cards/card-2-portrait.webp">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Manish Kumar","alternateName":"Manish","jobTitle":"Full-Stack & AI/ML Developer","knowsAbout":["Full-stack development","MERN stack","AI & Machine Learning"],"sameAs":["https://github.com/mannish01","https://www.linkedin.com/in/mannish01/"]}}
 </script>
@@ -33,8 +38,10 @@
 <link rel="stylesheet" href="projects.css">
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="previews.css">
+<link rel="stylesheet" href="enhancements.css">
 </head>
 <body data-theme="dark">
+<a href="#about" class="skip-link">Skip to content</a>
 <div id="intro"></div>
 <header id="mast">
   <a class="brand" href="#home" aria-label="Manish home" data-magnetic><img class="brand-logo" src="assets/hero-portrait.png" alt="Manish" width="40" height="55">
@@ -121,6 +128,7 @@ window.profile = {
 <script type="module" src="tv.js"></script>
 <audio id="track" preload="none" referrerpolicy="no-referrer"></audio>
 <script src="radio.js"></script>
+<script src="enhancements.js"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {

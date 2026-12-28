@@ -1,14 +1,16 @@
-const CACHE_NAME = 'manish-portfolio-v5';
+const CACHE_NAME = 'manish-portfolio-v9';
 
 const APP_SHELL = [
   './',
   './index.html',
+  './offline.html',
   './manifest.webmanifest',
   './style.css',
   './intro.css',
   './projects.css',
   './sections.css',
   './previews.css',
+  './enhancements.css',
   './motion.js',
   './hero.js',
   './sections.js',
@@ -16,6 +18,7 @@ const APP_SHELL = [
   './projects.js',
   './intro.js',
   './radio.js',
+  './enhancements.js',
   './assets/hero-portrait.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
@@ -61,7 +64,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html') || caches.match('./offline.html')))
     );
     return;
   }
