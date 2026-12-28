@@ -720,10 +720,17 @@ body[data-theme="light"] .cursor-ring[data-state="hover"] {
   scale: 0.88;
 }
 
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
 /* Responsive adjustments */
 @media (max-aspect-ratio: 4/5) {
-  #bits { width: 152vw; bottom: 1%; max-width: 103svh; }
-  .stage h1 { top: clamp(120px, calc(94svh - 132vw), 36svh); }
+  #bits { width: 122vw; bottom: 11%; max-width: 82svh; }
+  .stage h1 { top: clamp(112px, calc(84svh - 102vw), 31svh); }
   .hero-tag { top: 82px; font-size: 10.5px; }
   #mast nav { position: static; transform: none; gap: 14px; font-size: 11px; }
   #mast, .lower { padding: 0 5vw; }

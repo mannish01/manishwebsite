@@ -89,6 +89,7 @@
     linear-gradient(to right, var(--rule-dark) 1px, transparent 1px) center / 25% 100% var(--bg-paper);
   --paper: #f3f2ed;
   z-index: 1;
+  overflow-x: clip;
 }
 
 #about .bio-panel,
@@ -713,14 +714,24 @@
   .coords { display: none; }
 }
 
+@media (max-width: 420px) {
+  .card-hand {
+    width: 260px;
+    height: 236px;
+  }
+  .hand-card {
+    width: 146px;
+  }
+}
+
 @media (max-width: 520px) {
   #about { min-height: 200svh; padding-bottom: 0; }
   #about .bio-panel { padding: 92px 0 32px; }
   #resume { padding: 112px 0 120px; }
   #socials { min-height: 68svh; padding: 12svh 5vw 4svh; }
-  .section-index { font-size: 10px; letter-spacing: .045em; line-height: 1.35; gap: 1em; }
+  .section-index { font-size: 9.5px; letter-spacing: .04em; line-height: 1.35; gap: 1em; padding-inline: 2px; }
   .section-index > :first-child { flex-shrink: 0; }
-  .section-index > :last-child { text-align: right; text-wrap: balance; }
+  .section-index > :last-child { text-align: right; text-wrap: balance; max-width: 58%; }
 }
 
 @media (prefers-reduced-motion: reduce), (max-height: 550px) {

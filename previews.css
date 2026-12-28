@@ -127,11 +127,11 @@ body.lab {
 /* 01. GitWrapped toggle */
 .pv-gitwrapped .pv-switch {
   position: absolute;
-  top: 12px;
+  bottom: 12px;
   right: 12px;
   display: flex;
   gap: 4px;
-  background: rgba(5, 5, 5, 0.78);
+  background: rgba(5, 5, 5, 0.82);
   backdrop-filter: blur(8px);
   padding: 4px;
   border-radius: 999px;
