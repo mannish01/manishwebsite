@@ -729,7 +729,13 @@ body[data-theme="light"] .cursor-ring[data-state="hover"] {
 
 /* Responsive adjustments */
 @media (max-aspect-ratio: 4/5) {
-  #bits { width: 122vw; bottom: 11%; max-width: 82svh; }
+  #bits {
+    width: min(104vw, 56svh);
+    height: min(104vw, 56svh);
+    aspect-ratio: 1 / 1;
+    max-width: none;
+    bottom: 11%;
+  }
   .stage h1 { top: clamp(112px, calc(84svh - 102vw), 31svh); }
   .hero-tag { top: 82px; font-size: 10.5px; }
   #mast nav { position: static; transform: none; gap: 14px; font-size: 11px; }

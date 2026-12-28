@@ -58,8 +58,9 @@
   border: 0;
   padding: 0;
   cursor: pointer;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #intro .intro-audio-toggle {
@@ -127,8 +128,12 @@
 }
 
 #intro canvas {
-  width: min(110vw, 94svh);
-  height: auto;
+  display: block;
+  width: min(96vw, 88svh);
+  height: min(96vw, 88svh);
+  max-width: 96vw;
+  max-height: 82svh;
+  aspect-ratio: 1 / 1;
   will-change: transform;
 }
 
