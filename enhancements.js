@@ -143,10 +143,8 @@
 
   function renderTechChip(name) {
     const ic = TECH_ICONS[name]
-    const iconHtml = ic
-      ? `<img src="${ic.src}" alt="" loading="lazy"${ic.inv ? ' class="inv"' : ''}>`
-      : `<i class="cs-dot" aria-hidden="true"></i>`
-    return `<span class="cs-tech">${iconHtml}${name}</span>`
+    if (!ic) return ''
+    return `<span class="cs-tech" title="${name}" aria-label="${name}"><img src="${ic.src}" alt="${name}" loading="lazy"${ic.inv ? ' class="inv"' : ''}></span>`
   }
 
   // Case-study dialog

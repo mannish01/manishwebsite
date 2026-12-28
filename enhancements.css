@@ -233,27 +233,26 @@
   gap: 8px;
 }
 .cs-tech {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  border-radius: 10px;
-  border: 1px solid rgba(244, 243, 236, 0.11);
-  background: rgba(244, 243, 236, 0.035);
-  font: 500 11px/1 var(--font-mono, monospace);
-  color: rgba(244, 243, 236, 0.9);
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid rgba(244, 243, 236, 0.12);
+  background: rgba(244, 243, 236, 0.04);
+  cursor: default;
   transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
 .cs-tech:hover {
   border-color: var(--cs-ink, #d2ff00);
-  background: rgba(244, 243, 236, 0.065);
-  transform: translateY(-1px);
+  background: rgba(244, 243, 236, 0.08);
+  transform: translateY(-2px);
 }
 .cs-tech img {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
   display: block;
-  flex-shrink: 0;
 }
 .cs-tech img.inv {
   filter: invert(1) brightness(1.05);
