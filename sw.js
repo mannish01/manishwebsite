@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manish-portfolio-v11';
+const CACHE_NAME = 'manish-portfolio-v12';
 
 const APP_SHELL = [
   './',

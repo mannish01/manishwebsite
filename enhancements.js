@@ -118,11 +118,42 @@
     if (installBtn) installBtn.hidden = true
   }
 
+  // Official Devicon SVG mapping for crisp tech stack badges
+  const TECH_ICONS = {
+    JavaScript: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+    TypeScript: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+    React: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+    'Node.js': { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
+    Express: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', inv: true },
+    MongoDB: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
+    PostgreSQL: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
+    'Prisma ORM': { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg', inv: true },
+    'Tailwind CSS': { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
+    Docker: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
+    Vitest: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg' },
+    Python: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
+    OpenCV: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg' },
+    'Cloudflare Workers': { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflareworkers/cloudflareworkers-original.svg' },
+    'GitHub API': { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', inv: true },
+    'HTML/CSS': { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
+    HTML5: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
+    CSS3: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
+    PHP: { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' }
+  }
+
+  function renderTechChip(name) {
+    const ic = TECH_ICONS[name]
+    const iconHtml = ic
+      ? `<img src="${ic.src}" alt="" loading="lazy"${ic.inv ? ' class="inv"' : ''}>`
+      : `<i class="cs-dot" aria-hidden="true"></i>`
+    return `<span class="cs-tech">${iconHtml}${name}</span>`
+  }
+
   // Case-study dialog
   const csDialog = document.createElement('dialog')
   csDialog.id = 'case-study'
   csDialog.setAttribute('aria-labelledby', 'cs-title')
-  csDialog.innerHTML = `<div class="cs-inner"></div>`
+  csDialog.innerHTML = `<img class="cs-corner-logo" src="assets/hero-portrait.png" alt="Manish logo"><div class="cs-inner"></div>`
   document.body.append(csDialog)
   const csInner = csDialog.querySelector('.cs-inner')
   let lastTrigger = null
@@ -140,9 +171,9 @@
         </div>
         <button class="cs-close" type="button" aria-label="Close case study">✕</button>
       </div>
+      <div class="cs-stack-row" aria-label="Tech stack">${item.stack.map(renderTechChip).join('')}</div>
       <div class="cs-grid">
         <div class="cs-block"><h4>Problem</h4><p>${item.problem}</p></div>
-        <div class="cs-block"><h4>Stack</h4><div class="cs-tags">${item.stack.map(s => `<span>${s}</span>`).join('')}</div></div>
         <div class="cs-block"><h4>Key Technical Challenge</h4><p>${item.challenge}</p></div>
         <div class="cs-block"><h4>Outcome</h4><p>${item.outcome}</p></div>
       </div>
