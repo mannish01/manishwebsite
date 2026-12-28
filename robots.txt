@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mannish01.github.io/manishwebsite/sitemap.xml

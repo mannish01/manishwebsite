@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Manish Kumar — Live Project Previews Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="previews.css">
+</head>
+<body class="lab">
+  <header class="lab-header">
+    <div>
+      <div class="kicker">[ ASSET LAB / 07 PROJECTS ]</div>
+      <h1>Crisp Live Previews</h1>
+    </div>
+    <p>HTML/CSS/Canvas previews + high-res WebP.<br>Zero blurry README thumbnails.</p>
+  </header>
+
+  <main class="lab-grid">
+    <!-- 01. GitWrapped Retro -->
+    <article class="lab-card">
+      <div class="pv-frame pv-gitwrapped">
+        <img class="pv-shot" src="assets/projects/gitwrapped-retro.webp" alt="GitWrapped Retro dashboard">
+        <div class="pv-switch" role="group" aria-label="Switch GitWrapped view">
+          <button type="button" class="is-active" data-src="assets/projects/gitwrapped-retro.webp">Matrix</button>
+          <button type="button" data-src="assets/projects/gitwrapped-home.webp">Home</button>
+        </div>
+      </div>
+      <div class="lab-card-meta">
+        <div><strong>01 / GitWrapped Retro</strong> &nbsp;<span>JS · 3D Code City · Workers</span></div>
+        <div class="badge">HD WebP</div>
+      </div>
+    </article>
+
+    <!-- 02. TaskFlow -->
+    <article class="lab-card">
+      <div class="pv-frame pv-taskflow">
+        <div class="tf-top">
+          <div class="tf-brand"><i></i>TASKFLOW_</div>
+          <div class="tf-tabs" role="tablist" aria-label="Task filters">
+            <button type="button" class="is-active" data-filter="all">ALL</button>
+            <button type="button" data-filter="todo">TO DO</button>
+            <button type="button" data-filter="prog">IN PROG</button>
+            <button type="button" data-filter="done">DONE</button>
+          </div>
+        </div>
+        <div class="tf-list"></div>
+        <div class="tf-footer">
+          <span>MERN · TYPESCRIPT · VITEST</span>
+          <span data-tf-count>1/3 COMPLETE</span>
+        </div>
+      </div>
+      <div class="lab-card-meta">
+        <div><strong>02 / TaskFlow</strong> &nbsp;<span>Interactive Terminal UI</span></div>
+        <div class="badge">Live DOM</div>
+      </div>
+    </article>
+
+    <!-- 03. ApplyLens -->
+    <article class="lab-card">
+      <div class="pv-frame pv-applylens">
+        <aside class="al-side">
+          <div class="al-logo"><span>AL</span>ApplyLens</div>
+          <nav class="al-nav">
+            <div class="is-active">Dashboard</div>
+            <div>Explore</div>
+            <div>Saved</div>
+            <div>Tracker</div>
+            <div>AI Analysis</div>
+          </nav>
+        </aside>
+        <div class="al-main">
+          <div class="al-head">
+            <h4>Opportunity Intelligence</h4>
+            <span class="al-chip">● AI MATCH ON</span>
+          </div>
+          <div class="al-stats">
+            <div class="al-stat"><small>Tracked</small><strong>24</strong></div>
+            <div class="al-stat"><small>High Fit</small><strong>09</strong></div>
+            <div class="al-stat"><small>Interviews</small><strong>03</strong></div>
+          </div>
+          <div class="al-cards">
+            <div class="al-opp">
+              <div>
+                <strong>Full-Stack Intern · Product Team</strong>
+                <span>React · TypeScript · Node.js · Remote</span>
+              </div>
+              <div class="al-score high"><b>94% FIT</b><div class="al-bar"><i style="width:94%;color:#20c997"></i></div></div>
+            </div>
+            <div class="al-opp">
+              <div>
+                <strong>ML Engineering Intern</strong>
+                <span>Python · OpenCV · FastAPI · Hybrid</span>
+              </div>
+              <div class="al-score"><b>86% FIT</b><div class="al-bar"><i style="width:86%;color:#8b7cff"></i></div></div>
+            </div>
+            <div class="al-opp">
+              <div>
+                <strong>Software Engineer (Frontend)</strong>
+                <span>Next.js · Tailwind · REST APIs</span>
+              </div>
+              <div class="al-score mid"><b>78% FIT</b><div class="al-bar"><i style="width:78%;color:#f5b942"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card-meta">
+        <div><strong>03 / ApplyLens</strong> &nbsp;<span>TypeScript · AI SaaS</span></div>
+        <div class="badge">Live DOM</div>
+      </div>
+    </article>
+
+    <!-- 04. Focus Assistance -->
+    <article class="lab-card">
+      <div class="pv-frame pv-focus">
+        <canvas aria-hidden="true"></canvas>
+        <div class="fa-hud">
+          <div class="fa-top">
+            <div class="fa-badge alert">
+              <b><i></i>FOCUS LOST</b>
+              <div>Phone detected · 5.2s</div>
+            </div>
+            <div class="fa-badge">
+              <div><strong>FOCUS ASSISTANCE</strong></div>
+              <div style="color:#8b9eb7">YOLOv8 + MediaPipe · 30 fps</div>
+            </div>
+          </div>
+          <div class="fa-bot">
+            <div class="fa-signals">
+              <div class="fa-sig-row"><span>EYES</span><div class="fa-sig-track"><i data-sig="eyes" style="width:68%;background:#22c55e"></i></div><span data-val="eyes">0.31</span></div>
+              <div class="fa-sig-row"><span>GAZE</span><div class="fa-sig-track"><i data-sig="gaze" style="width:24%;background:#38bdf8"></i></div><span data-val="gaze">0.04</span></div>
+              <div class="fa-sig-row"><span>PHONE</span><div class="fa-sig-track"><i data-sig="phone" style="width:88%;background:#ff5d5d"></i></div><span data-val="phone">0.88</span></div>
+            </div>
+            <div class="fa-badge" style="color:#8b9eb7">M mute · P pause · Q quit</div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card-meta">
+        <div><strong>04 / Focus Assistance</strong> &nbsp;<span>Python · OpenCV · YOLOv8</span></div>
+        <div class="badge">Live Canvas</div>
+      </div>
+    </article>
+
+    <!-- 05. LeetCode Pulse -->
+    <article class="lab-card">
+      <div class="pv-frame pv-leetcode">
+        <div class="lc-tile">
+          <div class="lc-bar">
+            <span>LEETCODE / @MANISHX01</span>
+            <span>● LIVE</span>
+          </div>
+          <div class="lc-body">
+            <div>
+              <div class="lc-count">
+                <strong data-lc-total>37</strong>
+                <span>PROBLEMS<br>SOLVED</span>
+              </div>
+              <div class="lc-rank">GLOBAL RANK 3.37M</div>
+              <div class="lc-split">
+                <i class="e" style="width:54%"></i>
+                <i class="m" style="width:35%"></i>
+                <i class="h" style="width:11%"></i>
+              </div>
+              <div class="lc-emh">
+                <span data-lc-e>E 20</span>
+                <span data-lc-m>M 13</span>
+                <span data-lc-h>H 4</span>
+              </div>
+            </div>
+            <div>
+              <div style="font:600 9px/1 var(--mono);color:#9ba5c4;margin-bottom:6px;text-align:right">12W ACTIVITY</div>
+              <div class="lc-heat"></div>
+            </div>
+          </div>
+          <div class="lc-foot">
+            <span>5 DAY STREAK</span>
+            <span>Python · JS · C++</span>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card-meta">
+        <div><strong>05 / LeetCode Pulse</strong> &nbsp;<span>QML · Live API Widget</span></div>
+        <div class="badge">Live API</div>
+      </div>
+    </article>
+
+    <!-- 06. Recent Downloads -->
+    <article class="lab-card">
+      <div class="pv-frame pv-downloads">
+        <div class="rd-bar">
+          <div class="rd-workspaces"><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="rd-trigger">↓ Downloads · 4</div>
+        </div>
+        <div class="rd-popup">
+          <div class="rd-pop-head">
+            <strong>Recent Downloads</strong>
+            <span>~/Downloads</span>
+          </div>
+          <div class="rd-list">
+            <div class="rd-item">
+              <div class="rd-ico pdf">PDF</div>
+              <div>
+                <div class="rd-name">Manish_Kumar_Resume.pdf</div>
+                <div class="rd-meta">189 KB · 2 min ago</div>
+              </div>
+              <div class="rd-open">OPEN ↗</div>
+            </div>
+            <div class="rd-item">
+              <div class="rd-ico img">IMG</div>
+              <div>
+                <div class="rd-name">gitwrapped-preview.webp</div>
+                <div class="rd-meta">36 KB · 18 min ago</div>
+              </div>
+              <div class="rd-open">OPEN ↗</div>
+            </div>
+            <div class="rd-item">
+              <div class="rd-ico zip">ZIP</div>
+              <div>
+                <div class="rd-name">leetcode-pulse-v1.0.zip</div>
+                <div class="rd-meta">412 KB · 1 hr ago</div>
+              </div>
+              <div class="rd-open">OPEN ↗</div>
+            </div>
+            <div class="rd-item">
+              <div class="rd-ico">SH</div>
+              <div>
+                <div class="rd-name">setup-ryoku-plugin.sh</div>
+                <div class="rd-meta">4.2 KB · Yesterday</div>
+              </div>
+              <div class="rd-open">OPEN ↗</div>
+            </div>
+          </div>
+          <div class="rd-pop-foot">
+            <span>RYOKU · QUICKSHELL</span>
+            <span>OPEN FOLDER →</span>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card-meta">
+        <div><strong>06 / Recent Downloads</strong> &nbsp;<span>QML · Linux Bar Plugin</span></div>
+        <div class="badge">Live DOM</div>
+      </div>
+    </article>
+
+    <!-- 07. Travel-Explorer -->
+    <article class="lab-card">
+      <div class="pv-frame pv-travel">
+        <img class="tr-bg" src="assets/projects/travel/hero.webp" alt="">
+        <div class="tr-nav">
+          <div class="tr-brand">Travel Explorer</div>
+          <div class="tr-links"><span>Home</span><span>Destinations</span><span>Book</span></div>
+        </div>
+        <div class="tr-bottom">
+          <div class="tr-copy">
+            <h4>Explore the world with us</h4>
+            <p>Curated Indian hill-station trips, booking inquiries &amp; support chat.</p>
+          </div>
+          <div class="tr-cards">
+            <div class="tr-dest"><img src="assets/projects/travel/manali.webp" alt="Manali"><span>MANALI</span></div>
+            <div class="tr-dest"><img src="assets/projects/travel/ooty.webp" alt="Ooty"><span>OOTY</span></div>
+            <div class="tr-dest"><img src="assets/projects/travel/tawang.webp" alt="Tawang"><span>TAWANG</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card-meta">
+        <div><strong>07 / Travel-Explorer</strong> &nbsp;<span>HTML · CSS · PHP</span></div>
+        <div class="badge">Live DOM</div>
+      </div>
+    </article>
+  </main>
+
+  <script src="previews.js"></script>
+</body>
+</html>
