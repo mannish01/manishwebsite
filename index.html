@@ -7,6 +7,13 @@
 <meta name="description" content="Explore Manish Kumar’s full-stack web apps, developer tools, Linux QML widgets, and AI/ML projects including GitWrapped Retro, TaskFlow, ApplyLens, and Focus Assistance.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Manish Kumar">
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Manish">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Manish Kumar | Software Developer">
 <meta property="og:description" content="Full-stack web apps, developer tools, Linux widgets, and AI/ML projects by Manish Kumar.">
@@ -112,5 +119,12 @@ window.profile = {
 <script type="module" src="tv.js"></script>
 <audio id="track" preload="none" referrerpolicy="no-referrer"></audio>
 <script src="radio.js"></script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
 </body>
 </html>
