@@ -308,14 +308,14 @@
     }
   }
 
-  // Live GitHub Activity Strip inside #work
-  const workLeft = document.querySelector('#work .reel-left')
-  if (workLeft) {
+  // Live GitHub Activity Strip inside #work (its own row below header so mobile controls never overflow)
+  const workHeader = document.querySelector('#work .reel > header')
+  if (workHeader) {
     const strip = document.createElement('div')
     strip.className = 'gh-strip'
     strip.setAttribute('aria-label', 'Live GitHub stats')
     strip.innerHTML = `<span class="gh-live"><i aria-hidden="true"></i>@${GITHUB_USER}</span><span>REPOS <strong data-gh="repos">—</strong></span><span>STARS <strong data-gh="stars">—</strong></span><span>FOLLOWERS <strong data-gh="followers">—</strong></span>`
-    workLeft.append(strip)
+    workHeader.after(strip)
 
     const CACHE_KEY = 'mnk_gh_stats_v1'
     function paintStats(s) {
